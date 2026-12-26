@@ -1,0 +1,300 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Detail Ayam — Telur KITA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFFFFF',
+        'on-primary': '#09090B',
+        'primary-container': '#27272A',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#18181B',
+        'on-secondary': '#F4F4F5',
+        'surface': '#121215',
+        'on-surface': '#FFFFFF',
+        'surface-container-low': '#16161A',
+        'surface-container': '#1C1C20',
+        'surface-container-high': '#27272A',
+        'on-surface-variant': '#D4D4D8',
+        'outline': '#71717A',
+        'outline-variant': '#3F3F46',
+        'inverse-surface': '#FFFFFF',
+        'inverse-on-surface': '#09090B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+        'section': '20px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'wght' 300;
+    }
+    [hidden] { display: none !important; }
+    .liquid-glass {
+      background: linear-gradient(135deg, rgba(36, 36, 42, 0.72) 0%, rgba(18, 18, 22, 0.58) 55%, rgba(32, 32, 38, 0.68) 100%);
+      backdrop-filter: blur(28px) saturate(1.4);
+      -webkit-backdrop-filter: blur(28px) saturate(1.4);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.32),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+        0 14px 34px rgba(0, 0, 0, 0.45);
+    }
+    .liquid-glass-nav {
+      background: linear-gradient(180deg, rgba(30, 30, 36, 0.78) 0%, rgba(16, 16, 20, 0.72) 100%);
+      backdrop-filter: blur(32px) saturate(1.5);
+      -webkit-backdrop-filter: blur(32px) saturate(1.5);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.38),
+        0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+    .liquid-tile-on {
+      background: linear-gradient(145deg, #FFFFFF 0%, #E4E4E7 100%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: inset 0 1px 0 #FFFFFF, 0 8px 20px rgba(255, 255, 255, 0.16), 0 6px 14px rgba(0, 0, 0, 0.35);
+    }
+  </style>
+<link rel="stylesheet" href="anim.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#09090B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Telur KITA">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+</head>
+<body class="bg-on-primary text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-[884px] w-full max-w-[390px] mx-auto overflow-x-hidden bg-gradient-to-b from-on-primary via-surface-container-high to-on-surface-variant/40 flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Liquid monochrome light orbs for refraction -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden max-w-[390px] mx-auto" aria-hidden="true">
+      <div class="absolute -top-12 -left-12 w-72 h-72 rounded-full bg-primary/25 blur-3xl"></div>
+      <div class="absolute bottom-32 -right-16 w-80 h-80 rounded-full bg-on-surface-variant/25 blur-3xl"></div>
+    </div>
+
+    <!-- Safe area top + Contextual Header -->
+    <header class="relative z-10 pt-10 px-page-margin pb-gutter-md flex items-center justify-between gap-gutter-sm">
+      <a href="rekap.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Kembali ke Rekap" class="w-12 h-12 rounded-full liquid-glass text-on-surface inline-flex items-center justify-center active:scale-95 transition-transform duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex flex-col items-center">
+        <h1 id="hen-title" class="font-headline text-headline-lg-mobile text-on-surface tabular-nums" data-design-text-token="headline-lg-mobile">Ayam 1</h1>
+        <span id="hen-coop" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Kandang 1</span>
+      </div>
+      <div class="w-12 h-12" aria-hidden="true"></div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex-1 px-page-margin pb-28 flex flex-col gap-gutter-md">
+      <!-- Total Eggs This Month Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl liquid-glass p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total Bulan Ini (Desember)</span>
+          <p id="hen-month-total" class="font-display text-display-lg-mobile text-on-surface tabular-nums" data-design-text-token="display-lg-mobile">27 telur</p>
+        </div>
+        <div class="rounded-md liquid-tile-on text-on-primary px-gutter-md py-gutter-sm flex flex-col items-center">
+          <span id="hen-month-pct" class="font-title text-title-md tabular-nums" data-design-text-token="title-md">87,1%</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Hen-Day</span>
+        </div>
+      </article>
+
+      <!-- Calendar Marking Egg Days -->
+      <section class="rounded-xl liquid-glass p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Kalender Bertelur — Des 2026</h2>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant">
+              <span class="w-2.5 h-2.5 rounded-full bg-primary inline-block"></span>
+              Telur
+            </span>
+          </div>
+        </div>
+
+        <!-- Weekday Headers (Dec 1, 2026 is Tuesday) -->
+        <div class="grid grid-cols-7 gap-gutter-xs text-center">
+          <span class="font-label text-label-sm text-on-surface-variant">Sen</span>
+          <span class="font-label text-label-sm text-on-surface-variant">Sel</span>
+          <span class="font-label text-label-sm text-on-surface-variant">Rab</span>
+          <span class="font-label text-label-sm text-on-surface-variant">Kam</span>
+          <span class="font-label text-label-sm text-on-surface-variant">Jum</span>
+          <span class="font-label text-label-sm text-on-surface-variant">Sab</span>
+          <span class="font-label text-label-sm text-on-surface-variant">Min</span>
+        </div>
+
+        <div id="calendar-grid" class="grid grid-cols-7 gap-gutter-xs">
+          <!-- 31 days rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Last 6 Months Bar Chart -->
+      <section class="rounded-xl liquid-glass p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Produksi 6 Bulan Terakhir</h2>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">telur / bulan</span>
+        </div>
+        <div id="six-month-chart" class="grid grid-cols-6 gap-gutter-sm items-end h-40 pt-gutter-lg">
+          <!-- 6 bars rendered by JS -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating iOS 27 Liquid Glass Bottom Navigation -->
+    <nav aria-label="Navigasi Utama" class="fixed bottom-4 left-0 right-0 z-30 max-w-[390px] mx-auto px-page-margin">
+      <ul class="grid grid-cols-3 gap-gutter-xs rounded-full liquid-glass-nav p-gutter-xs">
+        <li>
+          <a href="index.html" class="min-h-[48px] rounded-full text-on-surface-variant flex flex-col items-center justify-center gap-gutter-xs active:scale-95 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_square</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Input</span>
+          </a>
+        </li>
+        <li>
+          <a href="rekap.html" aria-current="page" class="min-h-[48px] rounded-full bg-primary/20 border border-primary/30 text-on-surface flex flex-col items-center justify-center gap-gutter-xs shadow-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Rekap</span>
+          </a>
+        </li>
+        <li>
+          <a href="statistik.html" class="min-h-[48px] rounded-full text-on-surface-variant flex flex-col items-center justify-center gap-gutter-xs active:scale-95 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Statistik</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const ayamId = Math.max(1, Math.min(84, parseInt(params.get('ayam') || '1', 10) || 1));
+
+      document.getElementById('hen-title').textContent = 'Ayam ' + ayamId;
+      document.getElementById('hen-coop').textContent = ayamId <= 42 ? 'Kandang 1' : 'Kandang 2';
+
+      // Deterministic calendar data for Dec 2026 (31 days, Dec 1 is Tuesday -> 1 leading empty cell)
+      const missedDays = new Set([
+        ((ayamId * 3) % 28) + 2,
+        ((ayamId * 7) % 27) + 3,
+        ((ayamId * 11) % 26) + 4,
+        ((ayamId * 13) % 25) + 5
+      ]);
+      const laidDaysCount = 31 - missedDays.size;
+      const pct = ((laidDaysCount / 31) * 100).toFixed(1).replace('.', ',');
+
+      document.getElementById('hen-month-total').textContent = laidDaysCount + ' telur';
+      document.getElementById('hen-month-pct').textContent = pct + '%';
+
+      const calGrid = document.getElementById('calendar-grid');
+      // 1 empty slot for Monday
+      const emptyCell = document.createElement('div');
+      calGrid.appendChild(emptyCell);
+
+      for (let d = 1; d <= 31; d++) {
+        const laid = !missedDays.has(d);
+        const cell = document.createElement('div');
+        cell.className = laid
+          ? 'aspect-square rounded-sm bg-primary text-on-primary flex items-center justify-center font-label text-label-sm tabular-nums shadow-sm'
+          : 'aspect-square rounded-sm bg-secondary/45 border border-primary/20 text-on-surface-variant flex items-center justify-center font-label text-label-sm tabular-nums';
+        cell.textContent = d;
+        cell.setAttribute('aria-label', d + ' Desember: ' + (laid ? 'Bertelur' : 'Tidak bertelur'));
+        calGrid.appendChild(cell);
+      }
+
+      // Last 6 months bar chart
+      const months = [
+        { label: 'Jul', val: 25 + (ayamId % 4) },
+        { label: 'Agu', val: 24 + ((ayamId + 1) % 5) },
+        { label: 'Sep', val: 26 + ((ayamId + 2) % 4) },
+        { label: 'Okt', val: 25 + ((ayamId + 3) % 5) },
+        { label: 'Nov', val: 24 + ((ayamId + 1) % 5) },
+        { label: 'Des', val: laidDaysCount }
+      ];
+
+      const chart = document.getElementById('six-month-chart');
+      months.forEach(function (m) {
+        const heightPct = Math.round((m.val / 31) * 100);
+        const col = document.createElement('div');
+        col.className = 'flex flex-col items-center gap-gutter-xs h-full justify-end';
+        col.innerHTML =
+          '<span class="font-label text-label-sm text-on-surface tabular-nums">' + m.val + '</span>' +
+          '<div class="w-full h-24 rounded-sm bg-primary/10 border border-primary/10 flex items-end overflow-hidden">' +
+            '<div class="w-full bg-primary rounded-sm" style="height: ' + heightPct + '%;"></div>' +
+          '</div>' +
+          '<span class="font-label text-label-sm text-on-surface-variant">' + m.label + '</span>';
+        chart.appendChild(col);
+      });
+    })();
+  </script>
+
+
+<script src="anim.js"></script>
+</body></html>
