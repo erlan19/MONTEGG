@@ -78,19 +78,19 @@
       <section class="grid grid-cols-2 gap-gutter-sm">
         <article class="rounded-xl liquid-glass p-gutter-lg flex flex-col gap-gutter-xs">
           <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total Telur</span>
-          <span id="kpi-total" class="font-headline text-headline-lg-mobile text-on-surface tabular-nums" data-design-text-token="headline-lg-mobile">2.184</span>
+          <span id="kpi-total" class="font-headline text-headline-lg-mobile text-on-surface tabular-nums" data-design-text-token="headline-lg-mobile">0</span>
         </article>
         <article class="rounded-xl liquid-glass p-gutter-lg flex flex-col gap-gutter-xs">
           <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Rata-rata / Hari</span>
-          <span id="kpi-avg" class="font-headline text-headline-lg-mobile text-on-surface tabular-nums" data-design-text-token="headline-lg-mobile">70,5</span>
+          <span id="kpi-avg" class="font-headline text-headline-lg-mobile text-on-surface tabular-nums" data-design-text-token="headline-lg-mobile">0,0</span>
         </article>
         <article class="rounded-xl liquid-glass p-gutter-lg flex flex-col gap-gutter-xs">
           <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Rata-rata Hen-Day</span>
-          <span id="kpi-henday" class="font-headline text-headline-lg-mobile text-on-surface tabular-nums" data-design-text-token="headline-lg-mobile">83,9%</span>
+          <span id="kpi-henday" class="font-headline text-headline-lg-mobile text-on-surface tabular-nums" data-design-text-token="headline-lg-mobile">0,0%</span>
         </article>
         <article class="rounded-xl liquid-glass p-gutter-lg flex flex-col gap-gutter-xs">
           <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">vs Periode Lalu</span>
-          <span id="kpi-delta" class="font-headline text-headline-lg-mobile text-on-surface tabular-nums" data-design-text-token="headline-lg-mobile">+3,2%</span>
+          <span id="kpi-delta" class="font-headline text-headline-lg-mobile text-on-surface tabular-nums" data-design-text-token="headline-lg-mobile">—</span>
         </article>
       </section>
 
@@ -113,11 +113,11 @@
             <line x1="0" y1="55" x2="320" y2="55" stroke="#A16207" stroke-opacity="0.14" stroke-width="1"></line>
             <line x1="0" y1="90" x2="320" y2="90" stroke="#A16207" stroke-opacity="0.14" stroke-width="1"></line>
             <!-- Area & Line -->
-            <path id="chart-area" d="M 0 65 L 45 50 L 90 58 L 135 38 L 180 42 L 225 30 L 270 35 L 320 26 L 320 100 L 0 100 Z" fill="url(#areaGrad)"></path>
-            <path id="chart-line" d="M 0 65 L 45 50 L 90 58 L 135 38 L 180 42 L 225 30 L 270 35 L 320 26" fill="none" stroke="#EAB308" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
-            <circle cx="320" cy="26" r="4" fill="#EAB308"></circle>
+            <path id="chart-area" d="" fill="url(#areaGrad)"></path>
+            <path id="chart-line" d="" fill="none" stroke="#EAB308" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle id="chart-dot" r="4" fill="#EAB308" hidden></circle>
           </svg>
-          <div class="flex items-center justify-between pt-gutter-xs">
+          <div id="line-labels" class="flex items-center justify-between pt-gutter-xs">
             <span class="font-label text-label-sm text-on-surface-variant tabular-nums">1 Des</span>
             <span class="font-label text-label-sm text-on-surface-variant tabular-nums">15 Des</span>
             <span class="font-label text-label-sm text-on-surface-variant tabular-nums">26 Des</span>
@@ -139,110 +139,19 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-4 gap-gutter-md items-end h-32 pt-gutter-md">
-          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
-            <div class="w-full flex items-end justify-center gap-gutter-xs h-24">
-              <div class="w-4 bg-primary rounded-sm" style="height: 84%;"></div>
-              <div class="w-4 border border-primary rounded-sm bg-secondary/40" style="height: 78%;"></div>
-            </div>
-            <span class="font-label text-label-sm text-on-surface-variant tabular-nums">M1</span>
-          </div>
-          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
-            <div class="w-full flex items-end justify-center gap-gutter-xs h-24">
-              <div class="w-4 bg-primary rounded-sm" style="height: 88%;"></div>
-              <div class="w-4 border border-primary rounded-sm bg-secondary/40" style="height: 82%;"></div>
-            </div>
-            <span class="font-label text-label-sm text-on-surface-variant tabular-nums">M2</span>
-          </div>
-          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
-            <div class="w-full flex items-end justify-center gap-gutter-xs h-24">
-              <div class="w-4 bg-primary rounded-sm" style="height: 86%;"></div>
-              <div class="w-4 border border-primary rounded-sm bg-secondary/40" style="height: 85%;"></div>
-            </div>
-            <span class="font-label text-label-sm text-on-surface-variant tabular-nums">M3</span>
-          </div>
-          <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
-            <div class="w-full flex items-end justify-center gap-gutter-xs h-24">
-              <div class="w-4 bg-primary rounded-sm" style="height: 91%;"></div>
-              <div class="w-4 border border-primary rounded-sm bg-secondary/40" style="height: 86%;"></div>
-            </div>
-            <span class="font-label text-label-sm text-on-surface-variant tabular-nums">M4</span>
-          </div>
-        </div>
+        <div id="kandang-chart" class="grid grid-cols-4 gap-gutter-md items-end h-32 pt-gutter-md"></div>
       </section>
 
       <!-- 5 Ayam Paling Produktif -->
       <section class="rounded-xl liquid-glass p-gutter-lg flex flex-col gap-gutter-sm">
         <h2 class="font-title text-title-sm text-on-surface mb-gutter-xs" data-design-text-token="title-sm">5 ayam paling produktif</h2>
-        <ul class="flex flex-col gap-gutter-xs">
-          <li>
-            <a href="detail.html?ayam=12" class="min-h-[48px] rounded-md bg-primary/15 border border-primary/20 px-gutter-md flex items-center justify-between active:scale-95 transition-transform duration-state-change">
-              <span class="font-body text-body-md text-on-surface tabular-nums">1. Ayam 12</span>
-              <span class="font-label text-label-sm text-on-surface tabular-nums">30 telur</span>
-            </a>
-          </li>
-          <li>
-            <a href="detail.html?ayam=7" class="min-h-[48px] rounded-md bg-primary/15 border border-primary/20 px-gutter-md flex items-center justify-between active:scale-95 transition-transform duration-state-change">
-              <span class="font-body text-body-md text-on-surface tabular-nums">2. Ayam 7</span>
-              <span class="font-label text-label-sm text-on-surface tabular-nums">29 telur</span>
-            </a>
-          </li>
-          <li>
-            <a href="detail.html?ayam=28" class="min-h-[48px] rounded-md bg-primary/15 border border-primary/20 px-gutter-md flex items-center justify-between active:scale-95 transition-transform duration-state-change">
-              <span class="font-body text-body-md text-on-surface tabular-nums">3. Ayam 28</span>
-              <span class="font-label text-label-sm text-on-surface tabular-nums">29 telur</span>
-            </a>
-          </li>
-          <li>
-            <a href="detail.html?ayam=54" class="min-h-[48px] rounded-md bg-primary/15 border border-primary/20 px-gutter-md flex items-center justify-between active:scale-95 transition-transform duration-state-change">
-              <span class="font-body text-body-md text-on-surface tabular-nums">4. Ayam 54</span>
-              <span class="font-label text-label-sm text-on-surface tabular-nums">28 telur</span>
-            </a>
-          </li>
-          <li>
-            <a href="detail.html?ayam=61" class="min-h-[48px] rounded-md bg-primary/15 border border-primary/20 px-gutter-md flex items-center justify-between active:scale-95 transition-transform duration-state-change">
-              <span class="font-body text-body-md text-on-surface tabular-nums">5. Ayam 61</span>
-              <span class="font-label text-label-sm text-on-surface tabular-nums">28 telur</span>
-            </a>
-          </li>
-        </ul>
+        <ul id="top-list" class="flex flex-col gap-gutter-xs"></ul>
       </section>
 
       <!-- 5 Ayam Paling Jarang Bertelur -->
       <section class="rounded-xl liquid-glass p-gutter-lg flex flex-col gap-gutter-sm">
         <h2 class="font-title text-title-sm text-on-surface mb-gutter-xs" data-design-text-token="title-sm">5 ayam paling jarang bertelur</h2>
-        <ul class="flex flex-col gap-gutter-xs">
-          <li>
-            <a href="detail.html?ayam=84" class="min-h-[48px] rounded-md border border-primary/20 px-gutter-md flex items-center justify-between active:scale-95 transition-transform duration-state-change">
-              <span class="font-body text-body-md text-on-surface tabular-nums">1. Ayam 84</span>
-              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">18 telur</span>
-            </a>
-          </li>
-          <li>
-            <a href="detail.html?ayam=40" class="min-h-[48px] rounded-md border border-primary/20 px-gutter-md flex items-center justify-between active:scale-95 transition-transform duration-state-change">
-              <span class="font-body text-body-md text-on-surface tabular-nums">2. Ayam 40</span>
-              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">19 telur</span>
-            </a>
-          </li>
-          <li>
-            <a href="detail.html?ayam=63" class="min-h-[48px] rounded-md border border-primary/20 px-gutter-md flex items-center justify-between active:scale-95 transition-transform duration-state-change">
-              <span class="font-body text-body-md text-on-surface tabular-nums">3. Ayam 63</span>
-              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">20 telur</span>
-            </a>
-          </li>
-          <li>
-            <a href="detail.html?ayam=17" class="min-h-[48px] rounded-md border border-primary/20 px-gutter-md flex items-center justify-between active:scale-95 transition-transform duration-state-change">
-              <span class="font-body text-body-md text-on-surface tabular-nums">4. Ayam 17</span>
-              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">20 telur</span>
-            </a>
-          </li>
-          <li>
-            <a href="detail.html?ayam=74" class="min-h-[48px] rounded-md border border-primary/20 px-gutter-md flex items-center justify-between active:scale-95 transition-transform duration-state-change">
-              <span class="font-body text-body-md text-on-surface tabular-nums">5. Ayam 74</span>
-              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">21 telur</span>
-            </a>
-          </li>
-        </ul>
+        <ul id="bottom-list" class="flex flex-col gap-gutter-xs"></ul>
       </section>
     </main>
 
@@ -273,11 +182,21 @@
 
   <script>
     (function () {
-      const periods = {
-        week: { total: '502', avg: '71,7', henday: '85,4%', delta: '+2,1%', sub: '7 Hari Terakhir' },
-        month: { total: '2.184', avg: '70,5', henday: '83,9%', delta: '+3,2%', sub: 'Desember 2026' },
-        year: { total: '25.640', avg: '70,2', henday: '83,6%', delta: '+4,8%', sub: 'Tahun 2026' }
+      const idFmt = new Intl.DateTimeFormat('id-ID', { month: 'long', year: 'numeric' });
+      const shortFmt = new Intl.DateTimeFormat('id-ID', { month: 'short', year: 'numeric' });
+      const monthShort = new Intl.DateTimeFormat('id-ID', { month: 'short' });
+      const dayKey = function (d) {
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
       };
+      const dayStart = function (d) { const x = new Date(d); x.setHours(12, 0, 0, 0); return x; };
+      const today = dayStart(new Date());
+      let activeKey = 'month';
+
+      // telurKITA:YYYY-MM-DD -> [nomor ayam]
+      function loadDay(d) {
+        try { return JSON.parse(localStorage.getItem('telurKITA:' + dayKey(d)) || '[]') || []; }
+        catch (e) { return []; }
+      }
 
       const btns = {
         week: document.getElementById('period-week'),
@@ -285,7 +204,44 @@
         year: document.getElementById('period-year')
       };
 
+      // susun daftar hari untuk periode + daftar hari periode sebelumnya (pembanding)
+      function periodDays(key) {
+        const list = [], prev = [];
+        if (key === 'week') {
+          for (let i = 6; i >= 0; i--) { const d = new Date(today); d.setDate(d.getDate() - i); list.push(dayStart(d)); }
+          for (let i = 13; i >= 7; i--) { const d = new Date(today); d.setDate(d.getDate() - i); prev.push(dayStart(d)); }
+        } else if (key === 'month') {
+          const y = today.getFullYear(), m = today.getMonth();
+          for (let d = 1; d <= new Date(y, m + 1, 0).getDate(); d++) list.push(new Date(y, m, d, 12));
+          for (let d = 1; d <= new Date(y, m, 0).getDate(); d++) prev.push(new Date(y, m - 1, d, 12));
+        } else {
+          const y = today.getFullYear();
+          for (let m = 0; m < 12; m++) {
+            const dim = new Date(y, m + 1, 0).getDate();
+            for (let d = 1; d <= dim; d++) list.push(new Date(y, m, d, 12));
+          }
+          for (let m = 0; m < 12; m++) {
+            const dim = new Date(y - 1, m + 1, 0).getDate();
+            for (let d = 1; d <= dim; d++) prev.push(new Date(y - 1, m, d, 12));
+          }
+        }
+        return { list: list, prev: prev };
+      }
+
+      function summarize(days) {
+        const byHen = new Array(85).fill(0);
+        let total = 0, inputDays = 0;
+        days.forEach(function (d) {
+          const arr = loadDay(d);
+          if (!arr.length) return;
+          inputDays++;
+          arr.forEach(function (n) { if (Number.isInteger(n) && n >= 1 && n <= 84) { byHen[n]++; total++; } });
+        });
+        return { total: total, inputDays: inputDays, byHen: byHen };
+      }
+
       function setPeriod(key) {
+        activeKey = key;
         Object.keys(btns).forEach(function (k) {
           const active = k === key;
           btns[k].setAttribute('aria-selected', active ? 'true' : 'false');
@@ -293,17 +249,155 @@
             ? 'min-h-[48px] rounded-full liquid-tile-on text-on-primary font-label text-label-lg flex items-center justify-center transition-colors duration-state-change'
             : 'min-h-[48px] rounded-full text-on-surface-variant font-label text-label-lg flex items-center justify-center transition-colors duration-state-change';
         });
-        const d = periods[key];
-        document.getElementById('kpi-total').textContent = d.total;
-        document.getElementById('kpi-avg').textContent = d.avg;
-        document.getElementById('kpi-henday').textContent = d.henday;
-        document.getElementById('kpi-delta').textContent = d.delta;
-        document.getElementById('line-subtitle').textContent = d.sub;
+
+        const pd = periodDays(key);
+        const cur = summarize(pd.list);
+        const old = summarize(pd.prev);
+        const fmt1 = function (v) { return v.toFixed(1).replace('.', ','); };
+
+        const avgDay = cur.inputDays ? cur.total / cur.inputDays : 0;
+        const henday = cur.inputDays ? (cur.total / (84 * cur.inputDays)) * 100 : 0;
+        document.getElementById('kpi-total').textContent = cur.total.toLocaleString('id-ID');
+        document.getElementById('kpi-avg').textContent = fmt1(avgDay);
+        document.getElementById('kpi-henday').textContent = fmt1(henday) + '%';
+
+        const oldHenday = old.inputDays ? (old.total / (84 * old.inputDays)) * 100 : null;
+        document.getElementById('kpi-delta').textContent =
+          (oldHenday === null || !cur.inputDays) ? '—' : (henday >= oldHenday ? '+' : '') + fmt1(henday - oldHenday) + '%';
+
+        document.getElementById('line-subtitle').textContent =
+          key === 'week' ? '7 Hari Terakhir' : key === 'month' ? idFmt.format(today) : 'Tahun ' + today.getFullYear();
+
+        // ----- grafik garis harian -----
+        let points = [];
+        if (key === 'week') {
+          points = pd.list.map(function (d) { return { label: monthShort.format(d) + ' ' + d.getDate(), val: loadDay(d).filter(function (n) { return Number.isInteger(n) && n >= 1 && n <= 84; }).length }; });
+        } else if (key === 'month') {
+          points = pd.list.map(function (d) { return { label: String(d.getDate()), val: loadDay(d).filter(function (n) { return Number.isInteger(n) && n >= 1 && n <= 84; }).length }; });
+        } else {
+          for (let m = 0; m < 12; m++) {
+            let v = 0;
+            const dim = new Date(today.getFullYear(), m + 1, 0).getDate();
+            for (let d = 1; d <= dim; d++) {
+              v += loadDay(new Date(today.getFullYear(), m, d, 12)).filter(function (n) { return Number.isInteger(n) && n >= 1 && n <= 84; }).length;
+            }
+            points.push({ label: monthShort.format(new Date(today.getFullYear(), m, 1)), val: v });
+          }
+        }
+        const maxVal = Math.max.apply(null, points.map(function (p) { return p.val; }).concat([0]));
+        const W = 320, H = 100, padTop = 8;
+        const line = document.getElementById('chart-line');
+        const area = document.getElementById('chart-area');
+        const dot = document.getElementById('chart-dot');
+        if (!maxVal) {
+          line.setAttribute('d', '');
+          area.setAttribute('d', '');
+          dot.setAttribute('hidden', '');
+        } else {
+          const step = points.length > 1 ? W / (points.length - 1) : 0;
+          const coords = points.map(function (p, i) {
+            const x = Math.round(step * i * 10) / 10;
+            const y = Math.round((padTop + (1 - p.val / maxVal) * (H - padTop)) * 10) / 10;
+            return { x: x, y: y };
+          });
+          line.setAttribute('d', coords.map(function (c, i) { return (i ? 'L ' : 'M ') + c.x + ' ' + c.y; }).join(' '));
+          area.setAttribute('d', coords.map(function (c, i) { return (i ? 'L ' : 'M ') + c.x + ' ' + c.y; }).join(' ') + ' L ' + W + ' ' + H + ' L 0 ' + H + ' Z');
+          const last = coords[coords.length - 1];
+          dot.removeAttribute('hidden');
+          dot.setAttribute('cx', last.x);
+          dot.setAttribute('cy', last.y);
+        }
+        const labels = document.getElementById('line-labels');
+        labels.innerHTML = '';
+        const picks = points.length <= 3 ? points : [points[0], points[Math.floor((points.length - 1) / 2)], points[points.length - 1]];
+        picks.forEach(function (p) {
+          const s = document.createElement('span');
+          s.className = 'font-label text-label-sm text-on-surface-variant tabular-nums';
+          s.textContent = p.label;
+          labels.appendChild(s);
+        });
+
+        // ----- Kandang 1 vs Kandang 2: 4 minggu terakhir -----
+        const kc = document.getElementById('kandang-chart');
+        kc.innerHTML = '';
+        const weeks = [];
+        for (let w = 3; w >= 0; w--) {
+          let k1 = 0, k2 = 0;
+          for (let i = 0; i < 7; i++) {
+            const d = new Date(today);
+            d.setDate(d.getDate() - (w * 7 + i));
+            loadDay(dayStart(d)).forEach(function (n) {
+              if (Number.isInteger(n) && n >= 1 && n <= 42) k1++;
+              else if (Number.isInteger(n) && n > 42 && n <= 84) k2++;
+            });
+          }
+          weeks.push({ k1: k1, k2: k2 });
+        }
+        const maxWeek = Math.max.apply(null, weeks.map(function (w) { return Math.max(w.k1, w.k2); }).concat([0]));
+        weeks.forEach(function (w, i) {
+          const col = document.createElement('div');
+          col.className = 'flex flex-col items-center gap-gutter-xs h-full justify-end';
+          const h1 = maxWeek ? Math.round((w.k1 / maxWeek) * 100) : 0;
+          const h2 = maxWeek ? Math.round((w.k2 / maxWeek) * 100) : 0;
+          col.innerHTML =
+            '<div class="w-full flex items-end justify-center gap-gutter-xs h-24">' +
+              '<div class="w-4 bg-primary rounded-sm" style="height: ' + h1 + '%;"></div>' +
+              '<div class="w-4 border border-primary rounded-sm bg-secondary/40" style="height: ' + h2 + '%;"></div>' +
+            '</div>' +
+            '<span class="font-label text-label-sm text-on-surface-variant tabular-nums">M' + (i + 1) + '</span>';
+          kc.appendChild(col);
+        });
+
+        // ----- 5 paling produktif & 5 paling jarang (hanya ayam dengan data) -----
+        const ranked = [];
+        for (let i = 1; i <= 84; i++) ranked.push({ id: i, eggs: cur.byHen[i] });
+        ranked.sort(function (a, b) { return b.eggs - a.eggs || a.id - b.id; });
+        const topHens = ranked.filter(function (x) { return x.eggs > 0; }).slice(0, 5);
+        const bottomAll = ranked.filter(function (x) { return x.eggs > 0; });
+        const bottom = bottomAll.slice(-5).reverse();
+
+        function fillList(el, rows, strong) {
+          el.innerHTML = '';
+          if (!rows.length) {
+            const li = document.createElement('li');
+            li.className = 'min-h-[48px] rounded-md border border-primary/20 px-gutter-md flex items-center font-body text-body-md text-on-surface-variant';
+            li.textContent = 'Belum ada data';
+            el.appendChild(li);
+            return;
+          }
+          rows.forEach(function (r, idx) {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = 'detail.html?ayam=' + r.id;
+            a.className = strong
+              ? 'min-h-[48px] rounded-md bg-primary/15 border border-primary/20 px-gutter-md flex items-center justify-between active:scale-95 transition-transform duration-state-change'
+              : 'min-h-[48px] rounded-md border border-primary/20 px-gutter-md flex items-center justify-between active:scale-95 transition-transform duration-state-change';
+            a.innerHTML =
+              '<span class="font-body text-body-md text-on-surface tabular-nums">' + (idx + 1) + '. Ayam ' + r.id + '</span>' +
+              '<span class="font-label text-label-sm ' + (strong ? 'text-on-surface' : 'text-on-surface-variant') + ' tabular-nums">' + r.eggs + ' telur</span>';
+            li.appendChild(a);
+            el.appendChild(li);
+          });
+        }
+        fillList(document.getElementById('top-list'), topHens, true);
+        fillList(document.getElementById('bottom-list'), bottom, false);
       }
 
       btns.week.addEventListener('click', function () { setPeriod('week'); });
       btns.month.addEventListener('click', function () { setPeriod('month'); });
       btns.year.addEventListener('click', function () { setPeriod('year'); });
+
+      // tanggal berganti saat halaman terbuka: ikut tanggal sistem
+      function syncToday() {
+        const n = dayStart(new Date());
+        if (n.getTime() === today.getTime()) return;
+        today.setTime(n.getTime());
+        setPeriod(activeKey);
+      }
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) syncToday(); });
+      setInterval(syncToday, 60000);
+
+      setPeriod('month');
     })();
   </script>
 

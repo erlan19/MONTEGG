@@ -106,13 +106,13 @@
       <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl liquid-glass p-gutter-lg flex flex-col gap-gutter-sm">
         <div class="flex items-center justify-between gap-gutter-sm">
           <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Ringkasan Hari Ini</span>
-          <span id="henday-badge" class="font-label text-label-sm text-on-surface bg-primary/15 border border-primary/25 px-gutter-sm py-gutter-xs rounded-full tabular-nums" data-design-text-token="label-sm">Hen-Day 81,0%</span>
+          <span id="henday-badge" class="font-label text-label-sm text-on-surface bg-primary/15 border border-primary/25 px-gutter-sm py-gutter-xs rounded-full tabular-nums" data-design-text-token="label-sm">Hen-Day 0,0%</span>
         </div>
         <div class="flex items-baseline justify-between gap-gutter-sm">
-          <p id="summary-count" class="font-display text-display-lg-mobile text-on-surface tabular-nums" data-design-text-token="display-lg-mobile">68 / 84 bertelur</p>
+          <p id="summary-count" class="font-display text-display-lg-mobile text-on-surface tabular-nums" data-design-text-token="display-lg-mobile">0 / 84 bertelur</p>
         </div>
         <div class="w-full h-1.5 rounded-full bg-primary/15 overflow-hidden">
-          <div id="summary-bar" class="h-full bg-primary rounded-full transition-all duration-state-change" style="width: 81%;"></div>
+          <div id="summary-bar" class="h-full bg-primary rounded-full transition-all duration-state-change" style="width: 0%;"></div>
         </div>
       </article>
 
@@ -131,7 +131,7 @@
         <section id="panel-kandang" role="tabpanel" aria-labelledby="tab-kandang-1" class="rounded-xl liquid-glass p-gutter-md">
           <div class="flex items-center justify-between mb-gutter-md px-gutter-xs">
             <span id="kandang-subtitle" class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Kandang 1</span>
-            <span id="kandang-count" class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">35 / 42 bertelur</span>
+            <span id="kandang-count" class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">0 / 42 bertelur</span>
           </div>
           <div id="hen-grid" class="grid grid-cols-3 gap-gutter-sm">
             <!-- 42 hen tiles rendered by JS (14 rows x 3 columns) -->
@@ -185,17 +185,16 @@
       const dayKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
       const today = new Date();
       today.setHours(12, 0, 0, 0);
-      const dates = [-1, 0, 1].map(function (o) { const d = new Date(today); d.setDate(d.getDate() + o); return d; });
-      let dateIdx = 1;
+      let selected = new Date(today); // tanggal yang dipilih; bebas mundur/maju, default hari ini
       let activeKandang = 1;
-      let laidSet = loadDay(dates[dateIdx]);
+      let laidSet = loadDay(selected);
 
       // data per hari: disimpan per tanggal, hari baru otomatis kosong (reset)
       function loadDay(d) {
         try { return new Set(JSON.parse(localStorage.getItem('telurKITA:' + dayKey(d)) || '[]')); } catch (e) { return new Set(); }
       }
       function saveDay() {
-        try { localStorage.setItem('telurKITA:' + dayKey(dates[dateIdx]), JSON.stringify([...laidSet])); } catch (e) {}
+        try { localStorage.setItem('telurKITA:' + dayKey(selected), JSON.stringify([...laidSet])); } catch (e) {}
       }
 
       const dateLabel = document.getElementById('date-label');
@@ -300,32 +299,32 @@
       });
 
       function showDate() {
-        dateLabel.textContent = dayFmt.format(dates[dateIdx]);
-        laidSet = loadDay(dates[dateIdx]);
+        dateLabel.textContent = dayFmt.format(selected);
+        laidSet = loadDay(selected);
         renderSummary();
         renderGrid();
       }
 
-      // app dibiarkan terbuka melewati tengah malam: geser jendela tanggal & reset ke hari baru
+      // app dibiarkan terbuka melewati tengah malam: tanggal sistem berganti, ikut realtime
       function refreshDay() {
         const now = new Date();
         now.setHours(12, 0, 0, 0);
         if (dayKey(now) === dayKey(today)) return;
+        const wasToday = dayKey(selected) === dayKey(today);
         today.setTime(now.getTime());
-        dates.splice(0, 3, ...[-1, 0, 1].map(function (o) { const d = new Date(today); d.setDate(d.getDate() + o); return d; }));
-        dateIdx = 1;
+        if (wasToday) selected = new Date(today);
         showDate();
       }
       document.addEventListener('visibilitychange', function () { if (!document.hidden) refreshDay(); });
       setInterval(refreshDay, 60000);
 
       document.getElementById('prev-date').addEventListener('click', function () {
-        dateIdx = (dateIdx - 1 + dates.length) % dates.length;
+        selected.setDate(selected.getDate() - 1);
         showDate();
       });
 
       document.getElementById('next-date').addEventListener('click', function () {
-        dateIdx = (dateIdx + 1) % dates.length;
+        selected.setDate(selected.getDate() + 1);
         showDate();
       });
 

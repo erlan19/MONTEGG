@@ -145,8 +145,10 @@
       const idFmt = new Intl.DateTimeFormat('id-ID', { month: 'long', year: 'numeric' });
       const monthKey = (y, m) => y + '-' + String(m + 1).padStart(2, '0');
       const today = new Date();
-      let monthYear = today.getFullYear();
-      let monthIndex = today.getMonth();
+      let curYear = today.getFullYear();
+      let curMonth = today.getMonth();
+      let monthYear = curYear;
+      let monthIndex = curMonth;
       let sortOrder = 'most';
 
       // rekap dibangun dari input harian (telurKITA:YYYY-MM-DD), bulan baru mulai 0
@@ -287,6 +289,19 @@
         searchInput.focus();
         render();
       });
+
+      // pindah bulan saat tanggal sistem berganti: kembali ke bulan berjalan
+      function syncMonth() {
+        const n = new Date();
+        if (n.getFullYear() === curYear && n.getMonth() === curMonth) return;
+        curYear = n.getFullYear();
+        curMonth = n.getMonth();
+        monthYear = curYear;
+        monthIndex = curMonth;
+        render();
+      }
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) syncMonth(); });
+      setInterval(syncMonth, 60000);
 
       render();
     })();

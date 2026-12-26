@@ -40,6 +40,10 @@
       color: #1C1917;
       box-shadow: 0 2px 8px rgba(28, 25, 23, 0.10);
     }
+    .coat-off {
+      background: #FFFFFF;
+      border: 1px solid #E7E5E4;
+    }
   </style>
 <link rel="stylesheet" href="anim.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -68,14 +72,25 @@
 
     <!-- Main Content -->
     <main class="relative z-10 flex-1 px-page-margin pb-28 flex flex-col gap-gutter-md">
+      <!-- Month Selector -->
+      <div class="rounded-full liquid-glass p-gutter-xs flex items-center justify-between">
+        <button id="month-prev" type="button" aria-label="Bulan sebelumnya" class="w-12 h-12 rounded-full flex items-center justify-center text-on-surface active:scale-95 transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+        </button>
+        <span id="month-label" class="font-title text-title-sm text-on-surface tabular-nums" data-design-text-token="title-sm">Desember 2026</span>
+        <button id="month-next" type="button" aria-label="Bulan berikutnya" class="w-12 h-12 rounded-full flex items-center justify-center text-on-surface active:scale-95 transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+
       <!-- Total Eggs This Month Card -->
       <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl liquid-glass p-gutter-lg flex items-center justify-between gap-gutter-md">
         <div class="flex flex-col gap-gutter-xs">
-          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total Bulan Ini (Desember)</span>
-          <p id="hen-month-total" class="font-display text-display-lg-mobile text-on-surface tabular-nums" data-design-text-token="display-lg-mobile">27 telur</p>
+          <span id="month-total-label" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total Bulan Ini</span>
+          <p id="hen-month-total" class="font-display text-display-lg-mobile text-on-surface tabular-nums" data-design-text-token="display-lg-mobile">0 telur</p>
         </div>
         <div class="rounded-md liquid-tile-on text-on-primary px-gutter-md py-gutter-sm flex flex-col items-center">
-          <span id="hen-month-pct" class="font-title text-title-md tabular-nums" data-design-text-token="title-md">87,1%</span>
+          <span id="hen-month-pct" class="font-title text-title-md tabular-nums" data-design-text-token="title-md">0,0%</span>
           <span class="font-label text-label-sm" data-design-text-token="label-sm">Hen-Day</span>
         </div>
       </article>
@@ -83,7 +98,7 @@
       <!-- Calendar Marking Egg Days -->
       <section class="rounded-xl liquid-glass p-gutter-lg flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between">
-          <h2 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Kalender Bertelur — Des 2026</h2>
+          <h2 id="calendar-heading" class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Kalender Bertelur</h2>
           <div class="flex items-center gap-gutter-sm">
             <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant">
               <span class="w-2.5 h-2.5 rounded-full bg-primary inline-block"></span>
@@ -149,62 +164,114 @@
     (function () {
       const params = new URLSearchParams(window.location.search);
       const ayamId = Math.max(1, Math.min(84, parseInt(params.get('ayam') || '1', 10) || 1));
+      const monthFmt = new Intl.DateTimeFormat('id-ID', { month: 'long', year: 'numeric' });
+      const shortFmt = new Intl.DateTimeFormat('id-ID', { month: 'short', year: 'numeric' });
+      const monthShort = new Intl.DateTimeFormat('id-ID', { month: 'short' });
+      const dayKey = (y, m, d) => y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+
+      // baca input harian: telurKITA:YYYY-MM-DD -> [nomor ayam, ...]
+      function loadDay(y, m, d) {
+        try { return new Set(JSON.parse(localStorage.getItem('telurKITA:' + dayKey(y, m, d)) || '[]')); }
+        catch (e) { return new Set(); }
+      }
 
       document.getElementById('hen-title').textContent = 'Ayam ' + ayamId;
       document.getElementById('hen-coop').textContent = ayamId <= 42 ? 'Kandang 1' : 'Kandang 2';
 
-      // Deterministic calendar data for Dec 2026 (31 days, Dec 1 is Tuesday -> 1 leading empty cell)
-      const missedDays = new Set([
-        ((ayamId * 3) % 28) + 2,
-        ((ayamId * 7) % 27) + 3,
-        ((ayamId * 11) % 26) + 4,
-        ((ayamId * 13) % 25) + 5
-      ]);
-      const laidDaysCount = 31 - missedDays.size;
-      const pct = ((laidDaysCount / 31) * 100).toFixed(1).replace('.', ',');
+      // bulan yang ditampilkan; default bulan berjalan, realtime ikut tanggal sistem
+      const today = new Date();
+      today.setHours(12, 0, 0, 0);
+      let viewYear = today.getFullYear();
+      let viewMonth = today.getMonth();
 
-      document.getElementById('hen-month-total').textContent = laidDaysCount + ' telur';
-      document.getElementById('hen-month-pct').textContent = pct + '%';
+      function render() {
+        const year = viewYear, month = viewMonth;
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
 
-      const calGrid = document.getElementById('calendar-grid');
-      // 1 empty slot for Monday
-      const emptyCell = document.createElement('div');
-      calGrid.appendChild(emptyCell);
+        document.getElementById('month-label').textContent = monthFmt.format(new Date(year, month, 1));
+        document.getElementById('month-total-label').textContent = 'Total Bulan Ini (' + monthFmt.format(new Date(year, month, 1)).replace(/ \d{4}$/, '') + ')';
+        document.getElementById('calendar-heading').textContent = 'Kalender Bertelur — ' + shortFmt.format(new Date(year, month, 1));
 
-      for (let d = 1; d <= 31; d++) {
-        const laid = !missedDays.has(d);
-        const cell = document.createElement('div');
-        cell.className = laid
-          ? 'aspect-square rounded-sm bg-primary text-on-primary flex items-center justify-center font-label text-label-sm tabular-nums shadow-sm'
-          : 'aspect-square rounded-sm bg-secondary/45 border border-primary/20 text-on-surface-variant flex items-center justify-center font-label text-label-sm tabular-nums';
-        cell.textContent = d;
-        cell.setAttribute('aria-label', d + ' Desember: ' + (laid ? 'Bertelur' : 'Tidak bertelur'));
-        calGrid.appendChild(cell);
+        // 1 baris per hari di bulan ini; kosong bila belum ada input
+        const days = [];
+        let eggs = 0;
+        let inputDays = 0;
+        for (let d = 1; d <= daysInMonth; d++) {
+          const set = loadDay(year, month, d);
+          if (set.size) inputDays++;
+          const laid = set.has(ayamId);
+          if (laid) eggs++;
+          days.push({ d: d, laid: laid, hasInput: set.size > 0 });
+        }
+        const pct = inputDays ? ((eggs / inputDays) * 100).toFixed(1).replace('.', ',') : '0,0';
+        document.getElementById('hen-month-total').textContent = eggs + ' telur';
+        document.getElementById('hen-month-pct').textContent = pct + '%';
+
+        const calGrid = document.getElementById('calendar-grid');
+        calGrid.innerHTML = '';
+        const leading = (new Date(year, month, 1).getDay() + 6) % 7; // Senin = 0
+        for (let i = 0; i < leading; i++) {
+          const blank = document.createElement('div');
+          blank.setAttribute('aria-hidden', 'true');
+          calGrid.appendChild(blank);
+        }
+        days.forEach(function (day) {
+          const cell = document.createElement('div');
+          cell.className = day.laid
+            ? 'aspect-square rounded-sm bg-primary text-on-primary flex items-center justify-center font-label text-label-sm tabular-nums shadow-sm'
+            : 'aspect-square rounded-sm coat-off text-on-surface-variant flex items-center justify-center font-label text-label-sm tabular-nums';
+          cell.textContent = day.d;
+          cell.setAttribute('aria-label', day.d + ' ' + monthShort.format(new Date(year, month, 1)) + ': ' + (day.laid ? 'Bertelur' : 'Tidak bertelur'));
+          calGrid.appendChild(cell);
+        });
+
+        // 6 bulan terakhir dihitung mundur dari bulan yang sedang ditampilkan
+        const chart = document.getElementById('six-month-chart');
+        chart.innerHTML = '';
+        for (let back = 5; back >= 0; back--) {
+          const dt = new Date(year, month - back, 1);
+          const y = dt.getFullYear(), m = dt.getMonth();
+          const dim = new Date(y, m + 1, 0).getDate();
+          let val = 0;
+          for (let d = 1; d <= dim; d++) if (loadDay(y, m, d).has(ayamId)) val++;
+          const heightPct = Math.round((val / dim) * 100);
+          const col = document.createElement('div');
+          col.className = 'flex flex-col items-center gap-gutter-xs h-full justify-end';
+          col.innerHTML =
+            '<span class="font-label text-label-sm text-on-surface tabular-nums">' + val + '</span>' +
+            '<div class="w-full h-24 rounded-sm bg-primary/10 border border-primary/10 flex items-end overflow-hidden">' +
+              '<div class="w-full bg-primary rounded-sm" style="height: ' + heightPct + '%;"></div>' +
+            '</div>' +
+            '<span class="font-label text-label-sm text-on-surface-variant">' + monthShort.format(dt) + '</span>';
+          chart.appendChild(col);
+        }
       }
 
-      // Last 6 months bar chart
-      const months = [
-        { label: 'Jul', val: 25 + (ayamId % 4) },
-        { label: 'Agu', val: 24 + ((ayamId + 1) % 5) },
-        { label: 'Sep', val: 26 + ((ayamId + 2) % 4) },
-        { label: 'Okt', val: 25 + ((ayamId + 3) % 5) },
-        { label: 'Nov', val: 24 + ((ayamId + 1) % 5) },
-        { label: 'Des', val: laidDaysCount }
-      ];
-
-      const chart = document.getElementById('six-month-chart');
-      months.forEach(function (m) {
-        const heightPct = Math.round((m.val / 31) * 100);
-        const col = document.createElement('div');
-        col.className = 'flex flex-col items-center gap-gutter-xs h-full justify-end';
-        col.innerHTML =
-          '<span class="font-label text-label-sm text-on-surface tabular-nums">' + m.val + '</span>' +
-          '<div class="w-full h-24 rounded-sm bg-primary/10 border border-primary/10 flex items-end overflow-hidden">' +
-            '<div class="w-full bg-primary rounded-sm" style="height: ' + heightPct + '%;"></div>' +
-          '</div>' +
-          '<span class="font-label text-label-sm text-on-surface-variant">' + m.label + '</span>';
-        chart.appendChild(col);
+      document.getElementById('month-prev').addEventListener('click', function () {
+        const d = new Date(viewYear, viewMonth - 1, 1);
+        viewYear = d.getFullYear(); viewMonth = d.getMonth();
+        render();
       });
+      document.getElementById('month-next').addEventListener('click', function () {
+        const d = new Date(viewYear, viewMonth + 1, 1);
+        viewYear = d.getFullYear(); viewMonth = d.getMonth();
+        render();
+      });
+
+      // kalau hari berganti saat halaman terbuka, kembali ke bulan berjalan
+      function syncToday() {
+        const n = new Date();
+        n.setHours(12, 0, 0, 0);
+        if (n.getFullYear() === today.getFullYear() && n.getMonth() === today.getMonth() && n.getDate() === today.getDate()) return;
+        today.setTime(n.getTime());
+        viewYear = today.getFullYear();
+        viewMonth = today.getMonth();
+        render();
+      }
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) syncToday(); });
+      setInterval(syncToday, 60000);
+
+      render();
     })();
   </script>
 
