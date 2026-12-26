@@ -58,7 +58,7 @@
     <header class="relative z-10 pt-10 px-page-margin pb-gutter-md flex flex-col gap-gutter-md">
       <div class="flex items-center justify-between">
         <h1 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Rekap Bulanan</h1>
-        <span class="font-label text-label-sm text-on-surface px-gutter-md py-gutter-xs rounded-full liquid-glass tabular-nums" data-design-text-token="label-sm">31 Hari</span>
+        <span id="days-badge" class="font-label text-label-sm text-on-surface px-gutter-md py-gutter-xs rounded-full liquid-glass tabular-nums" data-design-text-token="label-sm">0 Hari</span>
       </div>
 
       <!-- Month Selector -->
@@ -79,11 +79,11 @@
       <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl liquid-glass p-gutter-lg grid grid-cols-2 gap-gutter-md">
         <div class="flex flex-col gap-gutter-xs">
           <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total Telur</span>
-          <span id="total-eggs" class="font-headline text-headline-lg-mobile text-on-surface tabular-nums" data-design-text-token="headline-lg-mobile">2.184</span>
+          <span id="total-eggs" class="font-headline text-headline-lg-mobile text-on-surface tabular-nums" data-design-text-token="headline-lg-mobile">0</span>
         </div>
         <div class="flex flex-col gap-gutter-xs border-l border-primary/20 pl-gutter-md">
           <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Rata-rata Hen-Day</span>
-          <span id="avg-henday" class="font-headline text-headline-lg-mobile text-on-surface tabular-nums" data-design-text-token="headline-lg-mobile">83,9%</span>
+          <span id="avg-henday" class="font-headline text-headline-lg-mobile text-on-surface tabular-nums" data-design-text-token="headline-lg-mobile">0,0%</span>
         </div>
       </article>
 
@@ -142,25 +142,37 @@
 
   <script>
     (function () {
-      const months = [
-        { name: 'Oktober 2026', days: 31, offset: -1 },
-        { name: 'November 2026', days: 30, offset: -2 },
-        { name: 'Desember 2026', days: 31, offset: 0 }
-      ];
-      let monthIdx = 2;
+      const idFmt = new Intl.DateTimeFormat('id-ID', { month: 'long', year: 'numeric' });
+      const monthKey = (y, m) => y + '-' + String(m + 1).padStart(2, '0');
+      const today = new Date();
+      let monthYear = today.getFullYear();
+      let monthIndex = today.getMonth();
       let sortOrder = 'most';
 
-      // Deterministic egg counts for 84 hens
-      function getHenData(days, offset) {
+      // rekap dibangun dari input harian (telurKITA:YYYY-MM-DD), bulan baru mulai 0
+      function getHenData(y, m) {
+        const prefix = 'telurKITA:' + monthKey(y, m) + '-';
+        const eggsById = new Array(85).fill(0);
+        let inputDays = 0;
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (!k || !k.startsWith(prefix)) continue;
+            const arr = JSON.parse(localStorage.getItem(k) || '[]');
+            if (!Array.isArray(arr)) continue;
+            inputDays++;
+            for (const n of arr) if (Number.isInteger(n) && n >= 1 && n <= 84) eggsById[n]++;
+          }
+        } catch (e) {}
+        // persen dihitung dari hari yang sudah ada input; belum ada input -> 0%
+        const denom = inputDays || 1;
         const list = [];
         for (let i = 1; i <= 84; i++) {
-          const base = 22 + ((i * 7 + 3) % 9); // 22..30
-          const eggs = Math.max(12, Math.min(days, base + offset));
           list.push({
             id: i,
             kandang: i <= 42 ? 1 : 2,
-            eggs: eggs,
-            pct: ((eggs / days) * 100).toFixed(1)
+            eggs: eggsById[i],
+            pct: inputDays ? ((eggsById[i] / denom) * 100).toFixed(1) : '0.0'
           });
         }
         return list;
@@ -177,12 +189,21 @@
       const listCount = document.getElementById('list-count');
 
       function render() {
-        const m = months[monthIdx];
-        monthLabel.textContent = m.name;
-        const data = getHenData(m.days, m.offset);
+        const mDate = new Date(monthYear, monthIndex, 1, 12);
+        monthLabel.textContent = idFmt.format(mDate);
+        const data = getHenData(monthYear, monthIndex);
 
         const total = data.reduce(function (acc, item) { return acc + item.eggs; }, 0);
-        const avgPct = ((total / (84 * m.days)) * 100).toFixed(1).replace('.', ',');
+        let inputDays = 0;
+        try {
+          const prefix = 'telurKITA:' + monthKey(monthYear, monthIndex) + '-';
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith(prefix)) inputDays++;
+          }
+        } catch (e) {}
+        document.getElementById('days-badge').textContent = inputDays + ' Hari';
+        const avgPct = inputDays ? ((total / (84 * inputDays)) * 100).toFixed(1).replace('.', ',') : '0,0';
         totalEggsEl.textContent = total.toLocaleString('id-ID');
         avgHendayEl.textContent = avgPct + '%';
 
@@ -208,7 +229,7 @@
           a.href = 'detail.html?ayam=' + item.id;
           a.className = 'min-h-[60px] rounded-lg liquid-glass px-gutter-lg py-gutter-md flex flex-col gap-gutter-sm active:scale-95 transition-transform duration-state-change';
 
-          const pctWidth = ((item.eggs / m.days) * 100).toFixed(1);
+          const pctWidth = item.pct;
           a.innerHTML =
             '<div class="flex items-center justify-between gap-gutter-sm">' +
               '<div class="flex items-center gap-gutter-sm">' +
@@ -247,12 +268,16 @@
       });
 
       document.getElementById('prev-month').addEventListener('click', function () {
-        monthIdx = (monthIdx - 1 + months.length) % months.length;
+        const d = new Date(monthYear, monthIndex - 1, 1);
+        monthYear = d.getFullYear();
+        monthIndex = d.getMonth();
         render();
       });
 
       document.getElementById('next-month').addEventListener('click', function () {
-        monthIdx = (monthIdx + 1) % months.length;
+        const d = new Date(monthYear, monthIndex + 1, 1);
+        monthYear = d.getFullYear();
+        monthIndex = d.getMonth();
         render();
       });
 

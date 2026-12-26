@@ -1,4 +1,4 @@
-const CACHE = 'telur-kita-v8';
+const CACHE = 'telur-kita-v9';
 const FILES = ['index.html', 'rekap.html', 'statistik.html', 'detail.html', 'tailwind.css', 'anim.css', 'anim.js', 'manifest.webmanifest', 'logo-app.webp', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
