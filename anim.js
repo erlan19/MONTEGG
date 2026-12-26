@@ -16,7 +16,7 @@
       if (still) return loader.remove();
       loader.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-10px) scale(1.06)' }], { duration: 320, easing: ease, fill: 'forwards' })
         .onfinish = () => loader.remove();
-    }, still ? 200 : 1100);
+    }, still ? 150 : 550);
   } else { loader?.remove(); stagger(); }
 
   // grid dirender ulang saat tile diketuk (node lama lepas dari DOM), jadi catat di fase capture lalu animasikan node barunya
