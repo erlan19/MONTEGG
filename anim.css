@@ -11,9 +11,6 @@ button, nav a, main a { -webkit-tap-highlight-color: transparent; touch-action: 
 /* transisi pendek; scale saat :active hanya dari utility active:scale-95 (hindari double-scale) */
 button, a[href] { transition: transform .11s ease-out, background-color .1s ease, border-color .1s ease, color .1s ease; }
 #summary-bar { transition: width .16s ease-out; }
-#loader { position: fixed; inset: 0; z-index: 99; background: #FFFFFF; color: #1C1917; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; font: 600 18px Inter, sans-serif; }
-#loader i { width: 44px; height: 56px; border-radius: 50% / 60% 60% 40% 40%; background: linear-gradient(#FFFFFF, #FACC15); animation: egg .8s ease-in-out infinite alternate; }
-@keyframes egg { from { transform: rotate(-8deg) translateY(0) scale(1); } to { transform: rotate(8deg) translateY(-8px) scale(1.04); } }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
